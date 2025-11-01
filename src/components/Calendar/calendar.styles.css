@@ -18,3 +18,16 @@
   align-items: center;
   justify-content: center;
 }
+
+.calendar__controls{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.is-active {
+  background: rgba(26, 105, 196, 0.5);
+  color: #fff;
+  font-weight: 600;
+}
