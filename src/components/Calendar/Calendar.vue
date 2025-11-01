@@ -4,9 +4,9 @@ import {computed, ref} from "vue";
 import './calendar.styles.css'
 
 const daysOfWeek = ['пн', 'вт', 'ср', 'чт', 'пт', 'суб', 'вс']
-const {date} = defineProps<{ date: Date }>()
+const {date} = defineProps<{ date?: string }>()
 
-const currentDate = ref<Date>(new Date(date));
+const currentDate = ref<Date>(date ? new Date(date) : new Date());
 currentDate.value.setHours(0, 0, 0, 0)
 
 const calendarDays = computed(() => getMonthDates(currentDate.value));
