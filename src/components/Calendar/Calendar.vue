@@ -27,6 +27,16 @@ const selectDay = (day: Date | null) => {
   if (!day) return
   currentDate.value = new Date(day);
 }
+
+const returnSelectedData = (day: Date | null) => {
+  if (!day) return
+
+  selectDay(day);
+
+  console.log(currentDate.value)
+  alert(`Выбранная дата: ${currentDate.value.getDate()}.${currentDate.value.getMonth() + 1}.${currentDate.value.getFullYear()}`)
+  return currentDate.value
+}
 </script>
 
 <template>
@@ -42,7 +52,7 @@ const selectDay = (day: Date | null) => {
         <div class="calendar__day"
              :class="{'is-active': day instanceof Date && day.getTime()===currentDate.getTime()}"
              v-for="(day, index) in week"
-             :key="index" @click="selectDay(day)">
+             :key="index" @click="returnSelectedData(day)">
           {{ day ? day.getDate() : '' }}
         </div>
       </div>
