@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type {CalendarHeaderProps} from "@/components/Calendar/interfaces.ts";
+import type { CalendarHeaderProps } from '@/components/Calendar/interfaces.ts'
 
 const { title, prev, next } = defineProps<CalendarHeaderProps>()
 </script>

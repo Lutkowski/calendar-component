@@ -33,6 +33,6 @@ export function getMonthDates(startDate: Date) {
       lastWeek?.splice(lastWeek.length, 0, ...Array(7 - lastWeek.length).fill(null))
     }
   }
-  
+
   return calendarDays
 }

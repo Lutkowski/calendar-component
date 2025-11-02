@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Calendar from '@/components/Calendar/Calendar.vue'
-import {LocaleEnum} from "@/components/Calendar/locales.ts";
+import { LocaleEnum } from '@/components/Calendar/locales.ts'
 </script>
 
 <template>

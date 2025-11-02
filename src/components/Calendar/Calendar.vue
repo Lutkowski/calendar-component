@@ -10,7 +10,8 @@ import CalendarDay from '@/components/Calendar/CalendarDay.vue'
 
 const { date, locale = LocaleEnum.RU } = defineProps<CalendarProps>()
 
-const selectedDate = ref<Date>(date ? new Date(date) : new Date())
+const parsedDate = date ? new Date(date) : new Date()
+const selectedDate = ref<Date>(isNaN(parsedDate.getTime()) ? new Date() : parsedDate)
 selectedDate.value = normalizeDate(selectedDate.value)
 const viewDate = ref(new Date(selectedDate.value))
 
