@@ -3,12 +3,13 @@ import {getMonthDates} from "@/utils/get-month-dates.ts";
 import {computed, ref} from "vue";
 import './calendar.styles.css'
 import {LocaleEnum, locales} from "@/components/Calendar/locales.ts";
+import {normalizeDate} from "@/utils/normalize-date.ts";
 
 
 const {date, locale = LocaleEnum.RU} = defineProps<{ date?: string, locale?: LocaleEnum }>()
 
 const currentDate = ref<Date>(date ? new Date(date) : new Date());
-currentDate.value.setHours(0, 0, 0, 0)
+currentDate.value = normalizeDate(currentDate.value)
 
 const calendarDays = computed(() => getMonthDates(currentDate.value));
 
@@ -41,9 +42,7 @@ const returnSelectedData = (day: Date | null) => {
 
   selectDay(day);
 
-  console.log(currentDate.value)
   alert(`${locales[locale].chosenDate}: ${currentDate.value.getDate()}.${currentDate.value.getMonth() + 1}.${currentDate.value.getFullYear()}`)
-  return currentDate.value
 }
 </script>
 
