@@ -10,31 +10,32 @@ import CalendarDay from '@/components/Calendar/CalendarDay.vue'
 
 const { date, locale = LocaleEnum.RU } = defineProps<CalendarProps>()
 
-const currentDate = ref<Date>(date ? new Date(date) : new Date())
-currentDate.value = normalizeDate(currentDate.value)
+const selectedDate = ref<Date>(date ? new Date(date) : new Date())
+selectedDate.value = normalizeDate(selectedDate.value)
+const viewDate = ref(new Date(selectedDate.value))
 
-const calendarDays = computed(() => getMonthDates(currentDate.value))
-const title = computed(
-  () => `${months.value[currentDate.value.getMonth()]} ${currentDate.value.getFullYear()}`,
-)
+const calendarDays = computed(() => getMonthDates(viewDate.value))
 const daysOfWeeks = computed(() => locales[locale]?.daysOfWeek ?? locales[LocaleEnum.RU].daysOfWeek)
 const months = computed(() => locales[locale]?.months ?? locales[LocaleEnum.RU].months)
+const title = computed(
+  () => `${months.value[viewDate.value.getMonth()]} ${viewDate.value.getFullYear()}`,
+)
 
 const nextMonth = () => {
-  currentDate.value.setMonth(currentDate.value.getMonth() + 1)
-  currentDate.value = new Date(currentDate.value)
+  viewDate.value.setMonth(viewDate.value.getMonth() + 1)
+  viewDate.value = new Date(viewDate.value)
 }
 
 const prevMonth = () => {
-  currentDate.value.setMonth(currentDate.value.getMonth() - 1)
-  currentDate.value = new Date(currentDate.value)
+  viewDate.value.setMonth(viewDate.value.getMonth() - 1)
+  viewDate.value = new Date(viewDate.value)
 }
 
 const selectDay = (day: Date | null) => {
   if (!day) return
-  currentDate.value = new Date(day)
+  selectedDate.value = new Date(day)
   alert(
-    `${locales[locale].chosenDate}:${currentDate.value.getDate()}.${currentDate.value.getMonth() + 1}.${currentDate.value.getFullYear()}`,
+    `${locales[locale].chosenDate}:${selectedDate.value.getDate()}.${selectedDate.value.getMonth() + 1}.${selectedDate.value.getFullYear()}`,
   )
 }
 </script>
@@ -55,7 +56,7 @@ const selectDay = (day: Date | null) => {
           v-for="(day, di) in week"
           :key="di"
           :day="day"
-          :selected="currentDate"
+          :selected="selectedDate"
           @select="selectDay"
         />
       </div>
