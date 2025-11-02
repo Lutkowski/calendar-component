@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { getMonthDates } from '@/utils/get-month-dates.ts'
-import { computed, ref } from 'vue'
+import {getMonthDates} from '@/utils/get-month-dates.ts'
+import {computed, ref} from 'vue'
 import './calendar.styles.css'
-import { LocaleEnum, locales } from '@/components/Calendar/locales.ts'
-import { normalizeDate } from '@/utils/normalize-date.ts'
-import type { CalendarProps } from '@/components/Calendar/interfaces.ts'
+import {LocaleEnum, locales} from '@/components/Calendar/locales.ts'
+import {normalizeDate} from '@/utils/normalize-date.ts'
+import type {CalendarProps} from '@/components/Calendar/interfaces.ts'
+import CalendarHeader from "@/components/Calendar/CalendarHeader.vue";
 
-const { date, locale = LocaleEnum.RU } = defineProps<CalendarProps>()
+const {date, locale = LocaleEnum.RU} = defineProps<CalendarProps>()
 
 const currentDate = ref<Date>(date ? new Date(date) : new Date())
 currentDate.value = normalizeDate(currentDate.value)
@@ -44,11 +45,7 @@ const returnSelectedData = (day: Date | null) => {
 
 <template>
   <div class="calendar">
-    <header class="calendar__controls">
-      <button class="calendar__button-arrow" @click="prevMonth">‹</button>
-      <span>{{ title }}</span>
-      <button class="calendar__button-arrow" @click="nextMonth">›</button>
-    </header>
+    <CalendarHeader :title="title" :next="nextMonth" :prev="prevMonth"></CalendarHeader>
     <div class="calendar__grid">
       <div class="calendar__day" v-for="(day, dayIndex) in daysOfWeeks" :key="dayIndex">
         {{ day }}
