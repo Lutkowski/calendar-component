@@ -6,6 +6,7 @@ import {LocaleEnum, locales} from '@/components/Calendar/locales.ts'
 import {normalizeDate} from '@/utils/normalize-date.ts'
 import type {CalendarProps} from '@/components/Calendar/interfaces.ts'
 import CalendarHeader from "@/components/Calendar/CalendarHeader.vue";
+import CalendarDay from "@/components/Calendar/CalendarDay.vue";
 
 const {date, locale = LocaleEnum.RU} = defineProps<CalendarProps>()
 
@@ -32,14 +33,7 @@ const prevMonth = () => {
 const selectDay = (day: Date | null) => {
   if (!day) return
   currentDate.value = new Date(day)
-}
-
-const returnSelectedData = (day: Date | null) => {
-  if (!day) return
-  selectDay(day)
-  alert(
-    `${locales[locale].chosenDate}: ${currentDate.value.getDate()}.${currentDate.value.getMonth() + 1}.${currentDate.value.getFullYear()}`,
-  )
+  alert(`${locales[locale].chosenDate}:${currentDate.value.getDate()}.${currentDate.value.getMonth() + 1}.${currentDate.value.getFullYear()}`)
 }
 </script>
 
@@ -51,15 +45,13 @@ const returnSelectedData = (day: Date | null) => {
         {{ day }}
       </div>
       <div class="calendar__week" v-for="(week, weekIndex) in calendarDays" :key="weekIndex">
-        <div
-          class="calendar__day"
-          :class="{ 'is-active': day instanceof Date && day.getTime() === currentDate.getTime() }"
-          v-for="(day, index) in week"
-          :key="index"
-          @click="returnSelectedData(day)"
-        >
-          {{ day ? day.getDate() : '' }}
-        </div>
+        <CalendarDay
+          v-for="(day, di) in week"
+          :key="di"
+          :day="day"
+          :selected="currentDate"
+          @select="selectDay"
+        />
       </div>
     </div>
   </div>
