@@ -1,4 +1,4 @@
-import type {LocaleEnum} from '@/components/Calendar/locales.ts'
+import type { LocaleEnum } from '@/components/Calendar/locales.ts'
 
 export interface CalendarProps {
   date?: string
@@ -6,7 +6,7 @@ export interface CalendarProps {
 }
 
 export interface CalendarHeaderProps {
-  title: string,
-  prev: () => void,
-  next: () => void,
+  title: string
+  prev: () => void
+  next: () => void
 }

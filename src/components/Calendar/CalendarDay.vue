@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import {computed} from "vue";
+import { computed } from 'vue'
 
-
-const {day, selected} = defineProps<{
-  day: Date | null,
+const { day, selected } = defineProps<{
+  day: Date | null
   selected: Date
 }>()
 
@@ -11,9 +10,7 @@ const emit = defineEmits<{
   (e: 'select', value: Date): void
 }>()
 
-const isActive = computed(() =>
-  day instanceof Date && day.getTime() === selected.getTime()
-)
+const isActive = computed(() => day instanceof Date && day.getTime() === selected.getTime())
 
 const onClick = () => {
   if (!day) return
@@ -22,15 +19,9 @@ const onClick = () => {
 </script>
 
 <template>
-  <div
-    class="calendar__day"
-    :class="{ 'is-active': isActive }"
-    @click="onClick"
-  >
+  <div class="calendar__cell" :class="{ 'calendar__cell--active': isActive }" @click="onClick">
     {{ day ? day.getDate() : '' }}
   </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import {getMonthDates} from '@/utils/get-month-dates.ts'
-import {computed, ref} from 'vue'
+import { getMonthDates } from '@/utils/get-month-dates.ts'
+import { computed, ref } from 'vue'
 import './calendar.styles.css'
-import {LocaleEnum, locales} from '@/components/Calendar/locales.ts'
-import {normalizeDate} from '@/utils/normalize-date.ts'
-import type {CalendarProps} from '@/components/Calendar/interfaces.ts'
-import CalendarHeader from "@/components/Calendar/CalendarHeader.vue";
-import CalendarDay from "@/components/Calendar/CalendarDay.vue";
+import { LocaleEnum, locales } from '@/components/Calendar/locales.ts'
+import { normalizeDate } from '@/utils/normalize-date.ts'
+import type { CalendarProps } from '@/components/Calendar/interfaces.ts'
+import CalendarHeader from '@/components/Calendar/CalendarHeader.vue'
+import CalendarDay from '@/components/Calendar/CalendarDay.vue'
 
-const {date, locale = LocaleEnum.RU} = defineProps<CalendarProps>()
+const { date, locale = LocaleEnum.RU } = defineProps<CalendarProps>()
 
 const currentDate = ref<Date>(date ? new Date(date) : new Date())
 currentDate.value = normalizeDate(currentDate.value)
@@ -33,7 +33,9 @@ const prevMonth = () => {
 const selectDay = (day: Date | null) => {
   if (!day) return
   currentDate.value = new Date(day)
-  alert(`${locales[locale].chosenDate}:${currentDate.value.getDate()}.${currentDate.value.getMonth() + 1}.${currentDate.value.getFullYear()}`)
+  alert(
+    `${locales[locale].chosenDate}:${currentDate.value.getDate()}.${currentDate.value.getMonth() + 1}.${currentDate.value.getFullYear()}`,
+  )
 }
 </script>
 
@@ -41,7 +43,11 @@ const selectDay = (day: Date | null) => {
   <div class="calendar">
     <CalendarHeader :title="title" :next="nextMonth" :prev="prevMonth"></CalendarHeader>
     <div class="calendar__grid">
-      <div class="calendar__day" v-for="(day, dayIndex) in daysOfWeeks" :key="dayIndex">
+      <div
+        class="calendar__cell calendar__cell--day"
+        v-for="(day, dayIndex) in daysOfWeeks"
+        :key="dayIndex"
+      >
         {{ day }}
       </div>
       <div class="calendar__week" v-for="(week, weekIndex) in calendarDays" :key="weekIndex">
