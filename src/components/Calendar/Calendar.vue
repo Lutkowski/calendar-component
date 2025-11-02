@@ -2,25 +2,9 @@
 import {getMonthDates} from "@/utils/get-month-dates.ts";
 import {computed, ref} from "vue";
 import './calendar.styles.css'
+import {LocaleEnum, locales} from "@/components/Calendar/locales.ts";
 
 
-enum LocaleEnum {
-  RU = 'ru-RU',
-  EN = 'en-US'
-}
-
-const locales = {
-  [LocaleEnum.RU]: {
-    daysOfWeek: ['пн', 'вт', 'ср', 'чт', 'пт', 'суб', 'вс'],
-    chosenDate: 'Выбранная дата',
-    months: ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь']
-  },
-  [LocaleEnum.EN]: {
-    daysOfWeek: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
-    chosenDate: 'Selected date',
-    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-  }
-}
 const {date, locale = LocaleEnum.RU} = defineProps<{ date?: string, locale?: LocaleEnum }>()
 
 const currentDate = ref<Date>(date ? new Date(date) : new Date());
